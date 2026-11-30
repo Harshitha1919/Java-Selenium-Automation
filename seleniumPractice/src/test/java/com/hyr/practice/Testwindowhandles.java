@@ -15,44 +15,93 @@ public class Testwindowhandles {
 
 
 
-        WebDriver driver = new ChromeDriver();
+//        WebDriver driver = new ChromeDriver();
+//
+//        driver.manage().window().maximize();
+//
+//        driver.get("https://www.hyrtutorials.com/p/window-handles-practice.html");
+//
+//        // Single window
+//        String parentwindowHandle = driver.getWindowHandle();
+//
+//        System.out.println("Parent window handle " + parentwindowHandle);
+//
+//        driver.findElement(By.id("newWindowBtn")).click();
+//
+//        Set<String> windowHandles = driver.getWindowHandles();
+//
+//        for (String windowHandle : windowHandles) {
+//
+//            if (!windowHandle.equals(parentwindowHandle)) {
+//
+//                driver.switchTo().window(windowHandle);
+//
+//                driver.manage().window().maximize();
+//
+//                driver.findElement(By.id("firstName")).sendKeys("Yadagiri");
+//
+//                Thread.sleep(3000);
+//
+//                driver.close();
+//            }
+//        }
+//        driver.switchTo().window(parentwindowHandle);
+//        System.out.println("Parent window title " + driver.getTitle());
+//
+//    
+//
+//        driver.findElement(By.id("name")).sendKeys("HYR Tutorials");
+//
+//        Thread.sleep(3000);
+    	
+    	
+    	
+    	  WebDriver driver = new ChromeDriver();
 
-        driver.manage().window().maximize();
+          driver.manage().window().maximize();
 
-        driver.get("https://www.hyrtutorials.com/p/window-handles-practice.html");
+          driver.get("https://www.hyrtutorials.com/p/window-handles-practice.html");
 
-        // Single window
-        String parentwindowHandle = driver.getWindowHandle();
+          // Single Tab
+          String parentWindowHandle = driver.getWindowHandle();
 
-        System.out.println("Parent window handle " + parentwindowHandle);
+          System.out.println("Parent window handle - "
+                  + parentWindowHandle + driver.getTitle());
 
-        driver.findElement(By.id("newWindowBtn")).click();
+          // Open new tab
+          driver.findElement(By.id("newTabBtn")).click();
 
-        Set<String> windowHandles = driver.getWindowHandles();
+          Set<String> windowHandles = driver.getWindowHandles();
 
-        for (String windowHandle : windowHandles) {
+          for (String windowHandle : windowHandles) {
 
-            if (!windowHandle.equals(parentwindowHandle)) {
+              if (!windowHandle.equals(parentWindowHandle)) {
 
-                driver.switchTo().window(windowHandle);
+                  driver.switchTo().window(windowHandle);
 
-                driver.manage().window().maximize();
+                  System.out.println(driver.findElement(By.id("output")).getText());
 
-                driver.findElement(By.id("firstName")).sendKeys("Yadagiri");
+                  driver.findElement(By.id("alertBox")).click();
 
-                Thread.sleep(3000);
+                  System.out.println(driver.switchTo().alert().getText());
 
-                driver.close();
-            }
-        }
-        driver.switchTo().window(parentwindowHandle);
-        System.out.println("Parent window title " + driver.getTitle());
+                  driver.switchTo().alert().accept();
 
-    
+                  System.out.println(driver.findElement(By.id("output")).getText());
 
-        driver.findElement(By.id("name")).sendKeys("HYR Tutorials");
+                  Thread.sleep(3000);
 
-        Thread.sleep(3000);
+                  driver.close();
+              }
+          }
+
+          // Switch back to parent tab
+          driver.switchTo().window(parentWindowHandle);
+
+          driver.findElement(By.id("name")).sendKeys("HYR Tutorials");
+
+          Thread.sleep(3000);
+
 
         driver.quit();
     }
